@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Courier Prime", "Courier New", Courier, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #C83E2B;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Custom subtle scrollbars */
+.subtle-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 19, 0.14);
+  border-radius: 9999px;
+}
+
+.dark .subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(236, 238, 242, 0.18);
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 19, 0.28);
+}
+
+.dark .subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 238, 242, 0.3);
+}
+
+/* Screenplay font utility */
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Safe area bottom padding for iOS notch / home bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Print / PDF export rules (Default A4: 210mm x 297mm) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 25mm 25mm 25mm 35mm;
+    @top-right {
+      content: counter(page) ".";
+      font-family: "Courier Prime", "Courier New", Courier, monospace;
+      font-size: 11pt;
+      color: #000000;
+      vertical-align: bottom;
+      padding-bottom: 6mm;
+    }
+  }
+
+  @page titlepage {
+    @top-right {
+      content: none;
+    }
+  }
+
+  .print-title-page {
+    page: titlepage;
+    counter-reset: page 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #intercut-print-root,
+  #intercut-print-root * {
+    visibility: visible;
+  }
+
+  #intercut-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-heading-keep {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

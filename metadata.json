@@ -1,0 +1,6 @@
+{
+  "name": "intercut",
+  "description": "Fountain sözdizimiyle anlık önizlemeli, PDF dışa aktarımlı ve çevrimdışı çalışabilen senaryo yazım stüdyosu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
